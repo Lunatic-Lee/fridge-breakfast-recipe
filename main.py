@@ -35,7 +35,7 @@ def main():
 
     with open(output_path, "rb") as f:
         read_back = f.read()
-    assert read_back == data, "read-back bytes do not match ENTRY"
+    assert read_back == data, "read-back bytes differ from ENTRY: entry.txt on disk is not the exact submission text"
     assert read_back.decode("utf-8") == ENTRY, "read-back text does not match ENTRY"
 
     print(f"Wrote entry to {output_path} ({len(data)} bytes, verified byte-for-byte)")
